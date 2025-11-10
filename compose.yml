@@ -1,0 +1,46 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - ironhack
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter
+    container_name: node-exporter
+    ports:
+      - "9100:9100"
+    networks:
+      - ironhack
+
+  python_app:
+    image: python-prometheus-app
+    container_name: python_app
+    ports:
+      - "8000:8000"
+    networks:
+      - ironhack
+
+  custom_exporter:
+    image: custom-exporter
+    container_name: custom_exporter
+    ports:
+      - "8001:8001"
+    networks:
+      - ironhack
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - ironhack
+
+networks:
+  ironhack:
+    driver: bridge
